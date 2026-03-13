@@ -1,26 +1,199 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-futura-round: var(--font-futura-round);
+  --font-fugaz-one: var(--font-fugaz-one);
+  --font-kabel: var(--font-kabel);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-futura-round);
+  background-color: #ffcd31;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-fugaz-one);
+}
+
+.button-14 {
+  touch-action: manipulation;
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  border-width: 0;
+  padding: 0 4px 7px;
+  min-width: 6.5em;
+  box-sizing: border-box;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.button-14-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 0;
+  padding: 4px 8px;
+  transform: translateY(0);
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 -1px rgba(0, 0, 0, 0.25);
+  transition-property: transform;
+  transition-duration: 0.2s;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.button-14:active .button-14-top {
+  transform: translateY(6px);
+}
+
+.button-14-top::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 4px;
+  width: 100%;
+  height: 100%;
+  box-sizing: content-box;
+  background-image: radial-gradient(#cd3f64, #9d3656);
+  text-align: center;
+  color: #fff;
+  box-shadow:
+    inset 0 0 0px 1px rgba(255, 255, 255, 0.2),
+    0 1px 2px 1px rgba(255, 255, 255, 0.2);
+  transition-property: border-radius, padding, width, transform;
+  transition-duration: 0.2s;
+}
+
+.button-14:active .button-14-top::after {
+  border-radius: 6px;
+  padding: 0 2px;
+}
+
+.button-14-bottom {
+  position: absolute;
+  z-index: -1;
+  bottom: 4px;
+  left: 4px;
+  border-radius: 8px / 16px 16px 8px 8px;
+  padding-top: 6px;
+  width: calc(100% - 8px);
+  height: calc(100% - 10px);
+  box-sizing: content-box;
+  background-color: #803;
+  background-image:
+    radial-gradient(
+      4px 8px at 4px calc(100% - 8px),
+      rgba(255, 255, 255, 0.25),
+      transparent
+    ),
+    radial-gradient(
+      4px 8px at calc(100% - 4px) calc(100% - 8px),
+      rgba(255, 255, 255, 0.25),
+      transparent
+    ),
+    radial-gradient(16px at -4px 0, white, transparent),
+    radial-gradient(16px at calc(100% + 4px) 0, white, transparent);
+  box-shadow:
+    0px 2px 3px 0px rgba(0, 0, 0, 0.5),
+    inset 0 -1px 3px 3px rgba(0, 0, 0, 0.4);
+  transition-property: border-radius, padding-top;
+  transition-duration: 0.2s;
+}
+
+.button-14:active .button-14-bottom {
+  border-radius: 10px 10px 8px 8px / 8px;
+  padding-top: 0;
+}
+
+.button-14-base {
+  position: absolute;
+  z-index: -2;
+  top: 4px;
+  left: 0;
+  border-radius: 12px;
+  width: 100%;
+  height: calc(100% - 4px);
+  background-color: rgba(0, 0, 0, 0.15);
+  box-shadow:
+    0 1px 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 2px 2px rgba(0, 0, 0, 0.25);
+}
+
+.button-19 {
+  background:
+    linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.13)),
+    radial-gradient(
+      90% 7% at 50% 8%,
+      rgba(255, 255, 255, 0.47) 25%,
+      rgba(255, 255, 255, 0) 50%
+    ),
+    #84cc16;
+  border: 0;
+  border-radius: 0.375em;
+  box-shadow:
+    0 0.4em 0.5em rgba(0, 0, 0, 0.47),
+    0 -0.1em 0 0.2em rgba(0, 0, 0, 0.27),
+    0 0.2em 0 0.2em rgba(255, 255, 255, 0.27),
+    0 0 0.4em #65a30d inset,
+    0 0.4em 0.4em rgba(255, 255, 255, 0.27) inset,
+    0 0 0.4em rgba(255, 255, 255, 0.27) inset,
+    0 -0.4em 0.4em #65a30d inset;
+  position: relative;
+  top: -0.2em;
+  color: #fff;
+  cursor: pointer;
+  font-size: 16px;
+  margin: 0 auto;
+  padding: 0.75em 1em;
+  text-shadow: 0 0 0.2em rgba(255, 255, 255, 0.47);
+  transition-property: all;
+  -webkit-tap-highlight-color: transparent;
+  /* font-family: var(--font-kabel); */
+}
+
+.button-19,
+.button-19 span {
+  display: block;
+  transition-duration: 0.1s;
+  transition-timing-function: linear;
+}
+
+.button-19:focus,
+.button-19 span:focus {
+  outline: none;
+}
+
+.button-19 span {
+  transition-property: transform;
+  will-change: transform;
+}
+
+.button-19:active {
+  top: 0;
+  box-shadow:
+    0 0 0 rgba(0, 0, 0, 0.47),
+    0 -0.2em 0 0.2em rgba(0, 0, 0, 0.27),
+    0 0.2em 0 0.2em rgba(255, 255, 255, 0.27),
+    0 0 0.4em #4d7c0f inset,
+    0 0.4em 0.4em rgba(0, 0, 0, 0.27) inset,
+    0 0 0.4em rgba(0, 0, 0, 0.27) inset,
+    0 -0.4em 0.4em #4d7c0f inset;
+}
+
+.button-19:active span {
+  transform: scale(0.95);
+}
+
+.button-19:focus {
+  color: #bef264;
+  text-shadow: 0 0 0.2em rgba(190, 242, 100, 0.47);
 }
